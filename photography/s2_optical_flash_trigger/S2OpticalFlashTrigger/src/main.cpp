@@ -15,7 +15,7 @@
 
 volatile bool flashDetected = false;
 
-// Analog Comparator Interrupt: Fires on rising edge when AIN1 > 1.1V Bandgap
+// Analog Comparator Interrupt: AIN1 crossing above the bandgap causes a falling output edge.
 ISR(ANA_COMP_vect) {
   flashDetected = true;
 }
