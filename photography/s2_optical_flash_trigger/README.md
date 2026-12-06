@@ -49,6 +49,18 @@ The breadboard prototype uses a PT928-6C-F phototransistor. With the lens facing
 
 R1 converts the phototransistor current into a positive-going voltage. C1 and R2 AC-couple that voltage, while R4 limits transient current and D1/D2 clamp excursions near the supply rails. These values are starting points, not verified component selections. Measure the input waveform, including negative transients and the effect of the onboard pin 1 LED, before relying on the circuit.
 
+## Signals and waveforms
+
+I did a test using a Sony DSC-HX80 camera, aiming its flash away from the phototransistor, so that it would illuminate a wall and the phototransistor would see only reflected light.
+
+In this oscilloscope trace, CH1 is "Pin #1" (the input signal from the phototransistor, through the capacirot) and CH2 is "Pin #2" (the output signal to the optocoupler).
+
+![scope_bothPulses.jpg](scope_bothPulses.jpg)
+
+The portion of each pulse above the 1.1 volt threshold was approximately 50 microseconds.
+
+![scope_onePulse.jpg](scope_onePulse.jpg)
+
 ## A note on spectral sensitivity
 
 Visible light wavelengths range from approximately 400 nm to 700 nm. The PT928-6C phototransistor is intended to respond to infrared, and it is most sensitive to wavelengths near 925 nm (infrared). However, it does not have a filter on it, so its spectral sensitivity graph includes the entire visible range, albeit with lower sensitivity.
