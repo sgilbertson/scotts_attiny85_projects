@@ -24,7 +24,9 @@ before the batteries reach the chip's lower operating limit. If changes are
 needed, use the programmer's fuse configuration instructions and verify the
 settings before writing them.
 
-The upload uses a Raspberry Pi Pico running ArduinoISP at 19200 baud:
+I used a Raspberry Pi Pico running ArduinoISP at 19200 baud to upload code to the chip, based on [https://github.com/grahamwhaley/ArduinoISP-pico](https://github.com/grahamwhaley/ArduinoISP-pico).
+
+Wiring is as follows. At time of writing, there is an error in the original git sources: MISO and MOSI were swapped. The wiring below is what worked for me.
 
 | Pico signal | Pico pin | ATtiny85V DIP pin |
 | --- | --- | --- |
@@ -43,6 +45,10 @@ the actual port. Upload performs a chip erase before writing and verifying the
 program; EEPROM may also be erased depending on the EESAVE fuse. Disconnect
 the Pico before reconnecting the battery, or use appropriate level shifting if
 programming a target powered at a different voltage.
+
+An ATtiny85V-10PU was successfully programmed and its flash verified with this
+PlatformIO environment and the Pico programmer. Its low fuse read `0x62`;
+no fuses were changed during upload.
 
 For the original Trinket prototype, see [trinket5-prototype.md](trinket5-prototype.md).
 
