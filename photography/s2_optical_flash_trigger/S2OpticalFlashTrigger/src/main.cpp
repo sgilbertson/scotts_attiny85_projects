@@ -3,8 +3,8 @@
 #include <avr/interrupt.h>
 #include <util/delay.h>
 
-// Pin Definitions (ATtiny85 / Trinket 5V)
-#define OPTO_PIN    PB2   // Trinket Pin #2 -> Optocoupler LED
+// ATtiny85 PB2 (DIP pin 7; Trinket pin 2) -> optocoupler LED
+#define OPTO_PIN    PB2
 
 // Timing Constants (Tune if needed for your specific camera)
 #define BLANKING_MS     4     // Ignore tail/ringing of pre-flash (4 ms)
@@ -30,7 +30,7 @@ void setup() {
 
   // Configure Analog Comparator:
   // ACBG = 1: Use internal 1.1V bandgap reference on positive input (+)
-  // Negative input (-) defaults to AIN1 (Trinket Pin #1)
+  // Negative input (-) defaults to AIN1 (PB1, DIP pin 6)
   // Note: Because bandgap is on (+), a rising light pulse on (-) causes
   // comparator output ACO to transition from 1 -> 0 (Falling Edge).
   ACSR = (1 << ACBG) | (1 << ACIS1); // Falling edge interrupt mode

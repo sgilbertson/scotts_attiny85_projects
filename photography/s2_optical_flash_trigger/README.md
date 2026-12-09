@@ -6,40 +6,73 @@ Many cameras emit a "pre-flash", before the shutter opens, then the "real" flash
 
 Many speedlights have an "S2" mode, which allows the external flash to be fired on the second pulse. This is useful for triggering a flash that is not synchronized with the camera's shutter, such as a strobe light.
 
-This project uses an ATTiny85 with a phototransistor to trigger a flash on the second pulse of the external flash.
+This project uses an ATtiny85V-10PU with a phototransistor to trigger a flash on the second pulse of the external flash.
 
 ## Uploading
 
-The PlatformIO upload uses AVRDUDE with the longer erase delay required by the
-Trinket bootloader. Press and release Reset, wait for the red LED to pulse, then
-start the upload before the bootloader times out. Uploading erases the previous
-sketch before writing and verifying the new one.
+The default PlatformIO environment, `attiny85v`, targets a bare ATtiny85V using
+the internal 8 MHz oscillator divided by two. ATTinyCore sets the prescaler at
+startup; the firmware is compiled for 4 MHz. Select an ATtiny85V-10PU rather
+than assuming a standard ATtiny85 is rated down to 1.8 V.
+
+The chip must first be configured for the internal 8 MHz oscillator with
+CKDIV8 enabled (low fuse `0x62`, as in ATTinyCore's **4 MHz internal** option).
+Fresh chips normally have this clock setting; verify it if the chip was used
+previously. Uploading does not change fuses. Check brown-out detection settings
+for the intended battery range; a 2.7 V brown-out threshold may reset the chip
+before the batteries reach the chip's lower operating limit. If changes are
+needed, use the programmer's fuse configuration instructions and verify the
+settings before writing them.
+
+The upload uses a Raspberry Pi Pico running ArduinoISP at 19200 baud:
+
+| Pico signal | Pico pin | ATtiny85V DIP pin |
+| --- | --- | --- |
+| RESET | GP10 | 1 (RESET) |
+| MOSI | GP19 | 5 (PB0 / MOSI) |
+| MISO | GP16 | 6 (PB1 / MISO) |
+| SCK | GP18 | 7 (PB2 / SCK) |
+| 3V3 | 36 | 8 (VCC) |
+| GND | 3 | 4 (GND) |
+
+With the battery disconnected and the target powered by the Pico's 3.3 V,
+select the `attiny85v` environment and upload. If the Pico's serial port is not
+selected automatically, specify it with `upload_port` in `platformio.ini` or
+run `pio run -e attiny85v -t upload --upload-port /dev/ttyACM0`, substituting
+the actual port. Upload performs a chip erase before writing and verifying the
+program; EEPROM may also be erased depending on the EESAVE fuse. Disconnect
+the Pico before reconnecting the battery, or use appropriate level shifting if
+programming a target powered at a different voltage.
+
+For the original Trinket prototype, see [trinket5-prototype.md](trinket5-prototype.md).
 
 ## Wiring
 
-The phototransistor is connected to the ATTiny85's comparator through a capacitor. A flash produces a positive-going pulse at the comparator input; the comparator interrupts when that input rises above its internal 1.1 V reference.
+The phototransistor is connected to the ATtiny85V's comparator through a capacitor. A flash produces a positive-going pulse at the comparator input; the comparator interrupts when that input rises above its internal 1.1 V reference.
 
 ```
-   9V BATTERY
-   (+) ──[ Power Switch ]──> Trinket BAT+
-   (-) ────────────────────> Trinket GND
+   TWO AA BATTERIES
+   (+) ──[ Power Switch ]──> VCC (DIP pin 8)
+   (-) ────────────────────> GND (DIP pin 4)
+   100nF capacitor between VCC and GND, close to the chip
+   10kΩ resistor between RESET (DIP pin 1) and VCC
 
-   OPTICAL SENSOR (AC-COUPLED TO PIN #1 / AIN1)
-   Trinket 5V ── Collector of PT928-6C-F
-       Emitter ──┬──|| C1: 10nF ──[ R4: 10kΩ ]──┬──> Trinket Pin #1
-                 │                              │    (PB1 / AIN1)
+   OPTICAL SENSOR (AC-COUPLED TO PB1 / AIN1)
+   VCC ── Collector of PT928-6C-F
+       Emitter ──┬──|| C1: 10nF ──[ R4: 10kΩ ]──┬──> PB1 / AIN1
+                 │                              │    (DIP pin 6)
                  │                              │
              [ R1: 10kΩ ]                   [ R2: 100kΩ ]
                  │                              │
-   Trinket GND ──┴──────────────────────────────┘
+   GND ──────────┴──────────────────────────────┘
 
-   From the Pin #1 / R2 junction:
-     D1 (BAT54): cathode to junction, anode to Trinket GND
-     D2 (BAT54): anode to junction, cathode to Trinket 5V
+   From the PB1 / R2 junction:
+     D1 (BAT54): cathode to junction, anode to GND
+     D2 (BAT54): anode to junction, cathode to VCC
 
    OPTOCOUPLER OUTPUT (4N35 / PC817)
-   Trinket Pin #2 ──[ R3: 330Ω ]──> Opto Pin 1 (Anode)
-   Trinket GND ───────────────────> Opto Pin 2 (Cathode)
+   PB2 (DIP pin 7) ──[ R3: 330Ω ]──> Opto Pin 1 (Anode)
+   GND ────────────────────────────> Opto Pin 2 (Cathode)
 
    Cactus V5 Center Pin / Tip ────> Opto Pin 5 (4N35) / Pin 4 (PC817) [Collector]
    Cactus V5 Ground / Sleeve  ────> Opto Pin 4 (4N35) / Pin 3 (PC817) [Emitter]
@@ -47,13 +80,13 @@ The phototransistor is connected to the ATTiny85's comparator through a capacito
 
 The breadboard prototype uses a PT928-6C-F phototransistor. With the lens facing you and the leads pointing down, the right lead (pin 1) is the collector, and the left lead (pin 2) is the emitter.
 
-R1 converts the phototransistor current into a positive-going voltage. C1 and R2 AC-couple that voltage, while R4 limits transient current and D1/D2 clamp excursions near the supply rails. These values are starting points, not verified component selections. Measure the input waveform, including negative transients and the effect of the onboard pin 1 LED, before relying on the circuit.
+R1 converts the phototransistor current into a positive-going voltage. C1 and R2 AC-couple that voltage, while R4 limits transient current and D1/D2 clamp excursions near the supply rails. These values are starting points; the bare-chip, two-AA circuit has not yet been verified. Measure the input waveform and optocoupler operation at the highest and lowest expected battery voltages, including negative transients and available output current.
 
 ## Signals and waveforms
 
-I did a test using a Sony DSC-HX80 camera, aiming its flash away from the phototransistor, so that it would illuminate a wall and the phototransistor would see only reflected light.
+The following measurements are from the original 5 V Trinket prototype, not the two-AA circuit. I used a Sony DSC-HX80 camera, aiming its flash away from the phototransistor, so that it would illuminate a wall and the phototransistor would see only reflected light.
 
-In this oscilloscope trace, CH1 is "Pin #1" (the input signal from the phototransistor, through the capacirot) and CH2 is "Pin #2" (the output signal to the optocoupler).
+In this oscilloscope trace, CH1 is Trinket pin 1 (PB1, the input signal through the capacitor) and CH2 is Trinket pin 2 (PB2, the output signal to the optocoupler).
 
 ![scope_bothPulses.jpg](scope_bothPulses.jpg)
 
