@@ -1,14 +1,2526 @@
-(kicad_sch
-	(version 20260306)
-	(generator "eeschema")
-	(generator_version "10.0")
-	(uuid 29d8daad-6243-433d-b4e5-8cb75d35bb47)
-	(paper "A4")
-	(lib_symbols)
-	(sheet_instances
-		(path "/"
-			(page "1")
+(kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0")
+  (uuid 29d8daad-6243-433d-b4e5-8cb75d35bb47) (paper "A4")
+  (title_block (title "S1/S2 optical flash trigger - experimental SSR output"))
+  (lib_symbols (symbol "MCU_Microchip_ATtiny:ATtiny85V-10P"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at -12.7 13.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
 		)
-	)
-	(embedded_fonts no)
-)
+		(property "Value" "ATtiny85V-10P"
+			(at 2.54 -13.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+		(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/atmel-2586-avr-8-bit-microcontroller-attiny25-attiny45-attiny85_datasheet.pdf"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "10MHz, 8kB Flash, 512B SRAM, 512B EEPROM, debugWIRE, DIP-8"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "AVR 8bit Microcontroller tinyAVR"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "DIP*W7.62mm*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "ATtiny85V-10P_0_1"
+			(rectangle
+				(start -12.7 -12.7)
+				(end 12.7 12.7)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "ATtiny85V-10P_1_1"
+			(pin bidirectional line
+				(at 15.24 -5.08 180)
+				(length 2.54)
+				(name "~{RESET}/PB5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 15.24 0 180)
+				(length 2.54)
+				(name "XTAL1/PB3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 15.24 -2.54 180)
+				(length 2.54)
+				(name "XTAL2/PB4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -15.24 90)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 15.24 7.62 180)
+				(length 2.54)
+				(name "AREF/PB0"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 15.24 5.08 180)
+				(length 2.54)
+				(name "PB1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 15.24 2.54 180)
+				(length 2.54)
+				(name "PB2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 15.24 270)
+				(length 2.54)
+				(name "VCC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	) (symbol "S2Optical:PT928-6C-F"
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "Q"
+			(at 5.08 1.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PT928-6C-F"
+			(at 5.08 -1.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 12.192 -3.556 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Phototransistor NPN"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "npn phototransistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "LED*D5.0mm*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PT928-6C-F_0_1"
+			(polyline
+				(pts
+					(xy -3.81 3.175) (xy -1.905 1.27) (xy -1.905 1.905)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -3.175 4.445) (xy -1.27 2.54) (xy -1.27 3.175)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.905 1.27) (xy -2.54 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 2.54) (xy -1.905 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.635 1.905) (xy 0.635 -1.905)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.635 0.635) (xy 2.54 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.635 -0.635) (xy 2.54 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 1.27 0)
+				(radius 2.8194)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -1.778) (xy 1.778 -1.27) (xy 2.286 -2.286) (xy 1.27 -1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+		)
+		(symbol "PT928-6C-F_1_1"
+			(pin passive line
+				(at 2.54 5.08 270)
+				(length 2.54)
+				(name "C"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(name "E"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	) (symbol "S2Optical:AQY210EH"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at -5.08 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "AQY210EH"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_DIP:DIP-4_W7.62mm"
+			(at -5.08 -5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "https://industry.panasonic.com/ap/en/products/control/relay/photomos/number/aqy210eh"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "Panasonic AQY210EH PhotoMOS relay, DIP-4"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "MOSFET Output Photorelay 1-Form-A"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "SO*4.4x3.9mm*P2.54mm*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "AQY210EH_0_1"
+			(rectangle
+				(start -5.08 3.81)
+				(end 5.08 -3.81)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.08 2.54) (xy -3.175 2.54) (xy -3.175 -2.54) (xy -5.08 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -3.81 -0.635) (xy -2.54 -0.635)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -3.175 -0.635) (xy -3.81 0.635) (xy -2.54 0.635) (xy -3.175 -0.635)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.905 0.508) (xy -0.635 0.508) (xy -1.016 0.381) (xy -1.016 0.635) (xy -0.635 0.508)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.905 -0.508) (xy -0.635 -0.508) (xy -1.016 -0.635) (xy -1.016 -0.381) (xy -0.635 -0.508)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.016 2.159) (xy 1.016 0.635)
+				)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.016 -0.635) (xy 1.016 -2.159)
+				)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.524 2.286) (xy 1.524 2.032) (xy 1.524 2.032)
+				)
+				(stroke
+					(width 0.3556)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.524 1.524) (xy 1.524 1.27) (xy 1.524 1.27)
+				)
+				(stroke
+					(width 0.3556)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.524 0.762) (xy 1.524 0.508) (xy 1.524 0.508)
+				)
+				(stroke
+					(width 0.3556)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.524 -0.508) (xy 1.524 -0.762)
+				)
+				(stroke
+					(width 0.3556)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.524 -1.27) (xy 1.524 -1.524) (xy 1.524 -1.524)
+				)
+				(stroke
+					(width 0.3556)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.524 -2.032) (xy 1.524 -2.286) (xy 1.524 -2.286)
+				)
+				(stroke
+					(width 0.3556)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.651 2.159) (xy 2.794 2.159) (xy 2.794 2.54) (xy 5.08 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.651 1.397) (xy 2.794 1.397) (xy 2.794 0.635)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.651 -0.635) (xy 2.794 -0.635) (xy 2.794 0.635) (xy 1.651 0.635)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.651 -1.397) (xy 2.794 -1.397) (xy 2.794 -0.635)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.651 -2.159) (xy 2.794 -2.159) (xy 2.794 -2.54) (xy 5.08 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.778 1.397) (xy 2.286 1.524) (xy 2.286 1.27) (xy 1.778 1.397)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.778 -1.397) (xy 2.286 -1.27) (xy 2.286 -1.524) (xy 1.778 -1.397)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.794 0.635)
+				(radius 0.127)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.794 0) (xy 3.81 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.794 0)
+				(radius 0.127)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.794 -0.635)
+				(radius 0.127)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.429 1.651) (xy 4.191 1.651)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.429 -1.651) (xy 4.191 -1.651)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 3.81 2.54)
+				(radius 0.127)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.81 1.651) (xy 3.429 0.889) (xy 4.191 0.889) (xy 3.81 1.651)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 3.81 0)
+				(radius 0.127)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.81 -1.651) (xy 3.429 -0.889) (xy 4.191 -0.889) (xy 3.81 -1.651)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.81 -2.54) (xy 3.81 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 3.81 -2.54)
+				(radius 0.127)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "AQY210EH_1_1"
+			(pin passive line
+				(at -7.62 2.54 0)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -7.62 -2.54 0)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 -2.54 180)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 2.54 180)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	) (symbol "S2Optical:BAT54"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BAT54"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 0 -4.445 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAT54.pdf"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Schottky barrier diode, SOT-23"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "schottky diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "SOT?23*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "BAT54_0_1"
+			(polyline
+				(pts
+					(xy -1.905 0.635) (xy -1.905 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.635 -1.27) (xy -0.635 -0.635)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 0) (xy -1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "BAT54_1_1"
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 0 0 90)
+				(length 2.54)
+				(hide yes)
+				(name "NC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	) (symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	) (symbol "Device:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	) (symbol "Device:LED"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LED"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "LED diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "LED_0_1"
+			(polyline
+				(pts
+					(xy -3.048 -0.762) (xy -4.572 -2.286) (xy -3.81 -2.286) (xy -4.572 -2.286) (xy -4.572 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.778 -0.762) (xy -3.302 -2.286) (xy -2.54 -2.286) (xy -3.302 -2.286) (xy -3.302 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 0) (xy 1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 -1.27) (xy -1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "LED_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	) (symbol "Device:D_TVS"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "D_TVS"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Bidirectional transient-voltage-suppression diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "diode TVS thyrector"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "D_TVS_0_1"
+			(polyline
+				(pts
+					(xy -2.54 1.27) (xy -2.54 -1.27) (xy 2.54 1.27) (xy 2.54 -1.27) (xy -2.54 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.508 1.27) (xy 0 1.27) (xy 0 -1.27) (xy -0.508 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 0) (xy -1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "D_TVS_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "A1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	) (symbol "Switch:SW_SPST"
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "SW"
+			(at 0 3.175 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SW_SPST"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Single Pole Single Throw (SPST) switch"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "switch lever"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "SW_SPST_0_0"
+			(circle
+				(center -2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.524 0.254) (xy 1.524 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "SW_SPST_1_1"
+			(pin passive line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 0 180)
+				(length 2.54)
+				(name "B"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	) (symbol "Switch:SW_Push"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "SW"
+			(at 1.27 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SW_Push"
+			(at 0 -1.524 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Push button switch, generic, two pins"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "switch normally-open pushbutton push-button"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "SW_Push_0_1"
+			(circle
+				(center -2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 1.27) (xy 0 3.048)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 1.27) (xy -2.54 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 0 180)
+				(length 2.54)
+				(name "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	) (symbol "Connector_Generic:Conn_01x02"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "J"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x02"
+			(at 0 -5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Conn_01x02_1_1"
+			(rectangle
+				(start -1.27 1.27)
+				(end 1.27 -3.81)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -1.27 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -2.413)
+				(end 0 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	) (symbol "power:PWR_FLAG"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	))
+  (text "S1 / S2 OPTICAL FLASH TRIGGER - SSR OUTPUT" (at 20.32 22.86 0) (effects (font (size 1.6 1.6)) (justify left bottom)) (uuid d7695eb3-4dd9-4d94-979e-951f37e926c8)) (text "OPTICAL INPUT" (at 25.4 33.02 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid 9f5d495c-4f03-4dbe-a715-be102d5c05da)) (symbol (lib_id "S2Optical:PT928-6C-F") (at 36.83 49.53 0) (unit 1)
+      (in_bom yes) (on_board yes) (dnp no) (uuid d615f9fb-b847-4758-82bb-1dc1a2b01c79)
+      (property "Reference" "Q1" (at 46 46 0) (effects (font (size 1.0 1.0))))(property "Value" "PT928-6C-F" (at 49 49 0) (effects (font (size 1.0 1.0))))
+      (instances (project "S2_Optical_Flash_Trigger" (path "/29d8daad-6243-433d-b4e5-8cb75d35bb47" (reference "Q1") (unit 1))))) (wire (pts (xy 39.37 44.45) (xy 39.37 39.37)) (stroke (width 0) (type default)) (uuid 18cf3862-1583-4291-b44d-f8a4adbaa352)) (wire (pts (xy 39.37 39.37) (xy 44.45 39.37)) (stroke (width 0) (type default)) (uuid 771f80c1-91e6-484d-9196-89b177cc15f2)) (label "VCC" (at 44.45 39.37 0) (effects (font (size 1 1)) (justify left bottom)) (uuid d28c9b72-1754-451a-9497-195d59ab2865)) (wire (pts (xy 39.37 54.61) (xy 39.37 59.69)) (stroke (width 0) (type default)) (uuid 77fd09cf-a90a-4991-8f27-23b28db3a20e)) (wire (pts (xy 39.37 59.69) (xy 53.34 59.69)) (stroke (width 0) (type default)) (uuid 9734a2e0-4716-4d08-acc3-82adf76fa06f)) (wire (pts (xy 39.37 59.69) (xy 39.37 66.04)) (stroke (width 0) (type default)) (uuid 2a946c46-0946-46b0-9261-d5c36c96d424)) (junction (at 39.37 59.69) (diameter 0) (color 0 0 0 0) (uuid 4d1836f7-c655-4063-9a75-4a73989cbfc1)) (symbol (lib_id "Device:R") (at 39.37 69.85 0) (unit 1)
+      (in_bom yes) (on_board yes) (dnp no) (uuid fcaa449c-381f-41f2-b3c3-57d9cb725fd6)
+      (property "Reference" "R1" (at 44 68 0) (effects (font (size 1.0 1.0))))(property "Value" "10k" (at 44 71 0) (effects (font (size 1.0 1.0))))
+      (instances (project "S2_Optical_Flash_Trigger" (path "/29d8daad-6243-433d-b4e5-8cb75d35bb47" (reference "R1") (unit 1))))) (wire (pts (xy 39.37 73.66) (xy 39.37 77.47)) (stroke (width 0) (type default)) (uuid e0b1822b-dcaf-4243-9544-ec321533aa3b)) (wire (pts (xy 39.37 77.47) (xy 44.45 77.47)) (stroke (width 0) (type default)) (uuid d3114814-e023-4776-adbf-2497314df462)) (label "GND" (at 44.45 77.47 0) (effects (font (size 1 1)) (justify left bottom)) (uuid 22840410-3e08-4636-8738-58eb61cfa698)) (symbol (lib_id "Device:C") (at 57.15 59.69 90) (unit 1)
+      (in_bom yes) (on_board yes) (dnp no) (uuid 58186513-fbe9-4b29-9d4e-51d20d723fc0)
+      (property "Reference" "C1" (at 52.65 55.19 90) (effects (font (size 1.0 1.0))))(property "Value" "10nF" (at 61.65 55.19 90) (effects (font (size 1.0 1.0))))
+      (instances (project "S2_Optical_Flash_Trigger" (path "/29d8daad-6243-433d-b4e5-8cb75d35bb47" (reference "C1") (unit 1))))) (wire (pts (xy 60.96 59.69) (xy 72.39 59.69)) (stroke (width 0) (type default)) (uuid ffc53180-702f-4015-b199-d74196cd79d2)) (symbol (lib_id "Device:R") (at 76.2 59.69 90) (unit 1)
+      (in_bom yes) (on_board yes) (dnp no) (uuid dac2fb67-f876-417c-a495-3cc5c7d8a52d)
+      (property "Reference" "R4" (at 71.7 55.19 90) (effects (font (size 1.0 1.0))))(property "Value" "10k" (at 80.7 55.19 90) (effects (font (size 1.0 1.0))))
+      (instances (project "S2_Optical_Flash_Trigger" (path "/29d8daad-6243-433d-b4e5-8cb75d35bb47" (reference "R4") (unit 1))))) (wire (pts (xy 80.01 59.69) (xy 96.52 59.69)) (stroke (width 0) (type default)) (uuid 3375e7e1-b0f7-4c1b-b10e-ae52cadc72f4)) (wire (pts (xy 96.52 59.69) (xy 109.22 59.69)) (stroke (width 0) (type default)) (uuid 51dfe8dc-d610-48cc-9ce9-009b1c0f442e)) (wire (pts (xy 109.22 59.69) (xy 121.92 59.69)) (stroke (width 0) (type default)) (uuid 8ee2c43a-213b-4b57-bea1-670b624cc627)) (wire (pts (xy 121.92 59.69) (xy 127 59.69)) (stroke (width 0) (type default)) (uuid b89ae096-bb88-46b5-a3ec-d3d9c6b89fc6)) (label "SENSOR_PB1" (at 127 59.69 0) (effects (font (size 1 1)) (justify left bottom)) (uuid c3acc905-6485-4ec5-b7d8-28d2dbc18e42)) (junction (at 96.52 59.69) (diameter 0) (color 0 0 0 0) (uuid a25f1d58-0e88-4d9f-aada-1459ad2f5938)) (junction (at 109.22 59.69) (diameter 0) (color 0 0 0 0) (uuid 2e95c904-d926-434c-b021-899938960c09)) (junction (at 121.92 59.69) (diameter 0) (color 0 0 0 0) (uuid 7991e2d1-2af5-46b7-b127-3c0c56c434be)) (symbol (lib_id "Device:R") (at 96.52 69.85 0) (unit 1)
+      (in_bom yes) (on_board yes) (dnp no) (uuid c5a7865e-055e-4a00-b507-93edb2a7d567)
+      (property "Reference" "R2" (at 101 68 0) (effects (font (size 1.0 1.0))))(property "Value" "100k" (at 102 71 0) (effects (font (size 1.0 1.0))))
+      (instances (project "S2_Optical_Flash_Trigger" (path "/29d8daad-6243-433d-b4e5-8cb75d35bb47" (reference "R2") (unit 1))))) (wire (pts (xy 96.52 59.69) (xy 96.52 66.04)) (stroke (width 0) (type default)) (uuid 934abab8-800f-4fbf-8c90-baee3624839f)) (wire (pts (xy 96.52 73.66) (xy 96.52 77.47)) (stroke (width 0) (type default)) (uuid 3ee55611-eb09-4a81-a451-518c765b12e2)) (wire (pts (xy 96.52 77.47) (xy 101.6 77.47)) (stroke (width 0) (type default)) (uuid a5f910dc-453f-4cf8-be5d-0e6bee0eb312)) (label "GND" (at 101.6 77.47 0) (effects (font (size 1 1)) (justify left bottom)) (uuid 6b024811-bc0c-4469-9afc-00dbefb6fe9f)) (symbol (lib_id "S2Optical:BAT54") (at 109.22 69.85 270) (unit 1)
+      (in_bom yes) (on_board yes) (dnp no) (uuid bdb8cfe8-bc1e-444e-a23f-0eb09c0cfc7d)
+      (property "Reference" "D1" (at 114 68 90) (effects (font (size 1.0 1.0))))(property "Value" "BAT54" (at 116 71 90) (effects (font (size 1.0 1.0))))
+      (instances (project "S2_Optical_Flash_Trigger" (path "/29d8daad-6243-433d-b4e5-8cb75d35bb47" (reference "D1") (unit 1))))) (wire (pts (xy 109.22 59.69) (xy 109.22 66.04)) (stroke (width 0) (type default)) (uuid fe50ef05-8df6-4aa3-806a-5711147fe571)) (wire (pts (xy 109.22 73.66) (xy 109.22 82.55)) (stroke (width 0) (type default)) (uuid 0ad03a47-caa4-43af-97fe-7e78bed4b614)) (wire (pts (xy 109.22 82.55) (xy 114.3 82.55)) (stroke (width 0) (type default)) (uuid 704fadbb-e862-4b9f-920c-1b3a1262b3ef)) (label "GND" (at 114.3 82.55 0) (effects (font (size 1 1)) (justify left bottom)) (uuid 1b656534-6c34-4039-8aaa-30cac8ecc08d)) (symbol (lib_id "S2Optical:BAT54") (at 121.92 49.53 270) (unit 1)
+      (in_bom yes) (on_board yes) (dnp no) (uuid 67710927-0532-4a9c-a299-10508b8040e4)
+      (property "Reference" "D2" (at 127 48 90) (effects (font (size 1.0 1.0))))(property "Value" "BAT54" (at 129 51 90) (effects (font (size 1.0 1.0))))
+      (instances (project "S2_Optical_Flash_Trigger" (path "/29d8daad-6243-433d-b4e5-8cb75d35bb47" (reference "D2") (unit 1))))) (wire (pts (xy 121.92 53.34) (xy 121.92 59.69)) (stroke (width 0) (type default)) (uuid bbe36f0f-315a-4bf2-b675-b1e8266972db)) (wire (pts (xy 121.92 45.72) (xy 121.92 41.91)) (stroke (width 0) (type default)) (uuid 311839ca-2e52-472f-b55b-95643aa14f72)) (wire (pts (xy 121.92 41.91) (xy 127 41.91)) (stroke (width 0) (type default)) (uuid e37d0298-f6c8-4d55-abbc-240811ec76a2)) (label "VCC" (at 127 41.91 0) (effects (font (size 1 1)) (justify left bottom)) (uuid 7d926287-a825-428b-a0bc-eecb61ce7413)) (text "CONTROLLER" (at 149.86 33.02 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid d0c7f3e9-77ec-45ca-8966-a310779e2146)) (symbol (lib_id "MCU_Microchip_ATtiny:ATtiny85V-10P") (at 160.02 60.96 0) (unit 1)
+      (in_bom yes) (on_board yes) (dnp no) (uuid b6f4e2e9-8e3a-432f-ba1b-e561ac2919b7)
+      (property "Reference" "U1" (at 160.02 43 0) (effects (font (size 1.0 1.0))))(property "Value" "ATtiny85V-10PU" (at 160.02 79 0) (effects (font (size 1.0 1.0))))
+      (instances (project "S2_Optical_Flash_Trigger" (path "/29d8daad-6243-433d-b4e5-8cb75d35bb47" (reference "U1") (unit 1))))) (wire (pts (xy 160.02 45.72) (xy 160.02 40.64)) (stroke (width 0) (type default)) (uuid ff493f11-58a3-455c-94ea-fc875e4197a2)) (wire (pts (xy 160.02 40.64) (xy 165.1 40.64)) (stroke (width 0) (type default)) (uuid c1e4e97b-8b01-4053-a079-b088a3c68b98)) (label "VCC" (at 165.1 40.64 0) (effects (font (size 1 1)) (justify left bottom)) (uuid dec9fd31-591b-4662-a07c-2f261fc78186)) (wire (pts (xy 160.02 76.2) (xy 160.02 81.28)) (stroke (width 0) (type default)) (uuid 2594f031-2824-4283-85f1-774249c5d0d8)) (wire (pts (xy 160.02 81.28) (xy 165.1 81.28)) (stroke (width 0) (type default)) (uuid 69b0a43a-9d1e-4388-a00d-53b46de7cd77)) (label "GND" (at 165.1 81.28 0) (effects (font (size 1 1)) (justify left bottom)) (uuid b390f680-f3e1-4502-b2a8-cf743349e44c)) (no_connect (at 175.26 53.34) (uuid c39a56e5-65a6-420b-8ab4-cf57fa591b1b)) (wire (pts (xy 175.26 55.88) (xy 180.34 55.88)) (stroke (width 0) (type default)) (uuid db5ab1bb-2b34-4a47-974c-ec241ec7d07e)) (label "SENSOR_PB1" (at 180.34 55.88 0) (effects (font (size 1 1)) (justify left bottom)) (uuid cb125f66-798b-4470-a458-0a508db49fd2)) (wire (pts (xy 175.26 58.42) (xy 180.34 58.42)) (stroke (width 0) (type default)) (uuid b6078124-8b6d-446c-9275-132c5ff06cec)) (label "OPTO_PB2" (at 180.34 58.42 0) (effects (font (size 1 1)) (justify left bottom)) (uuid ade59475-e75c-478f-b796-1df07dd7ee4c)) (wire (pts (xy 175.26 60.96) (xy 180.34 60.96)) (stroke (width 0) (type default)) (uuid 9854fe9e-e338-44fc-8c2c-db7750ae175a)) (label "BUTTON_PB3" (at 180.34 60.96 0) (effects (font (size 1 1)) (justify left bottom)) (uuid 4d6d5137-f217-4cab-b853-0d904e6cef62)) (wire (pts (xy 175.26 63.5) (xy 180.34 63.5)) (stroke (width 0) (type default)) (uuid 997b4316-21ac-4dd4-add6-3aac1af9b7b7)) (label "LED_PB4" (at 180.34 63.5 0) (effects (font (size 1 1)) (justify left bottom)) (uuid 4deabb2a-f918-4cd5-8a70-baaa093a7e3a)) (wire (pts (xy 175.26 66.04) (xy 180.34 66.04)) (stroke (width 0) (type default)) (uuid 5b7749ac-315e-4ace-baca-49e763105818)) (label "RESET" (at 180.34 66.04 0) (effects (font (size 1 1)) (justify left bottom)) (uuid de8acf86-510d-4f8e-9280-120bcb3a298a)) (text "BATTERY AND DECOUPLING" (at 25.4 103 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid 5d98ceb4-cc12-4dba-81a9-56179de05588)) (symbol (lib_id "Connector_Generic:Conn_01x02") (at 35.56 116.84 0) (unit 1)
+      (in_bom yes) (on_board yes) (dnp no) (uuid 4f6f9e74-cba9-4621-b280-0b92cc341f73)
+      (property "Reference" "J1" (at 35.56 111.5 0) (effects (font (size 1.0 1.0))))(property "Value" "2x AA" (at 35.56 123 0) (effects (font (size 1.0 1.0))))
+      (instances (project "S2_Optical_Flash_Trigger" (path "/29d8daad-6243-433d-b4e5-8cb75d35bb47" (reference "J1") (unit 1))))) (wire (pts (xy 30.48 116.84) (xy 25.4 116.84)) (stroke (width 0) (type default)) (uuid 052c09d2-d062-435e-92e5-7014c83675ad)) (label "BAT+" (at 25.4 116.84 0) (effects (font (size 1 1)) (justify right bottom)) (uuid c593bce9-019d-4bcc-bbb6-c94ca81b79e7)) (wire (pts (xy 30.48 119.38) (xy 25.4 119.38)) (stroke (width 0) (type default)) (uuid 93021856-3cc1-4224-8d98-caa67bcf25d4)) (label "GND" (at 25.4 119.38 0) (effects (font (size 1 1)) (justify right bottom)) (uuid b1a07862-9f9c-45ad-a62e-d7d8700147a7)) (symbol (lib_id "Switch:SW_SPST") (at 60.96 116.84 0) (unit 1)
+      (in_bom yes) (on_board yes) (dnp no) (uuid db09845b-d4b9-4cc5-9d51-61b1510a168a)
+      (property "Reference" "SW1" (at 60.96 112.5 0) (effects (font (size 1.0 1.0))))(property "Value" "POWER" (at 60.96 121.34 0) (effects (font (size 1.0 1.0))))
+      (instances (project "S2_Optical_Flash_Trigger" (path "/29d8daad-6243-433d-b4e5-8cb75d35bb47" (reference "SW1") (unit 1))))) (wire (pts (xy 55.88 116.84) (xy 50.8 116.84)) (stroke (width 0) (type default)) (uuid 53f2c78a-e3f4-4856-9559-f9fed883b938)) (label "BAT+" (at 50.8 116.84 0) (effects (font (size 1 1)) (justify right bottom)) (uuid 8707c458-819e-486b-868f-e5cbc2364857)) (wire (pts (xy 66.04 116.84) (xy 71.12 116.84)) (stroke (width 0) (type default)) (uuid 57332263-df3d-476f-9b8f-990849d604b4)) (label "VCC" (at 71.12 116.84 0) (effects (font (size 1 1)) (justify left bottom)) (uuid e49c4538-b918-43d1-a0aa-c0b5b2d22cba)) (symbol (lib_id "Device:C") (at 83.82 116.84 0) (unit 1)
+      (in_bom yes) (on_board yes) (dnp no) (uuid 36e12224-e678-4555-a92e-c61549d9623e)
+      (property "Reference" "C2" (at 89 115 0) (effects (font (size 1.0 1.0))))(property "Value" "100nF" (at 89 118 0) (effects (font (size 1.0 1.0))))
+      (instances (project "S2_Optical_Flash_Trigger" (path "/29d8daad-6243-433d-b4e5-8cb75d35bb47" (reference "C2") (unit 1))))) (wire (pts (xy 83.82 113.03) (xy 83.82 109.22)) (stroke (width 0) (type default)) (uuid 1bb0f3f8-d3ce-4378-997d-2382752186d8)) (wire (pts (xy 83.82 109.22) (xy 88.9 109.22)) (stroke (width 0) (type default)) (uuid a0b0afe0-6e99-4405-a952-62f8547f6294)) (label "VCC" (at 88.9 109.22 0) (effects (font (size 1 1)) (justify left bottom)) (uuid 8f79fb33-f78b-43ba-be70-584d12bbd6b0)) (wire (pts (xy 83.82 120.65) (xy 83.82 124.46)) (stroke (width 0) (type default)) (uuid 52f34f82-0096-4c8e-9843-11478cccc61c)) (wire (pts (xy 83.82 124.46) (xy 88.9 124.46)) (stroke (width 0) (type default)) (uuid 34d3e097-8fe8-44df-8779-e19b582e8a78)) (label "GND" (at 88.9 124.46 0) (effects (font (size 1 1)) (justify left bottom)) (uuid 9c82cd7b-3db5-4ef1-9140-1beae430abd5)) (symbol (lib_id "Device:R") (at 106.68 116.84 0) (unit 1)
+      (in_bom yes) (on_board yes) (dnp no) (uuid 3ee80edf-8faa-44f8-b033-7337a661ffd4)
+      (property "Reference" "R6" (at 111 115 0) (effects (font (size 1.0 1.0))))(property "Value" "10k" (at 111 118 0) (effects (font (size 1.0 1.0))))
+      (instances (project "S2_Optical_Flash_Trigger" (path "/29d8daad-6243-433d-b4e5-8cb75d35bb47" (reference "R6") (unit 1))))) (wire (pts (xy 106.68 113.03) (xy 106.68 109.22)) (stroke (width 0) (type default)) (uuid 92918272-245c-475c-b5a0-9d6a8c7cb665)) (wire (pts (xy 106.68 109.22) (xy 111.76 109.22)) (stroke (width 0) (type default)) (uuid 4f703ebe-7868-46eb-abd2-f05794db87b4)) (label "VCC" (at 111.76 109.22 0) (effects (font (size 1 1)) (justify left bottom)) (uuid 0aa7ada2-e188-4409-8c70-cd1208ee5bba)) (wire (pts (xy 106.68 120.65) (xy 106.68 124.46)) (stroke (width 0) (type default)) (uuid 66d642f2-6603-449c-960a-e6e6dd1433e4)) (wire (pts (xy 106.68 124.46) (xy 111.76 124.46)) (stroke (width 0) (type default)) (uuid 1f2cf3a5-d17e-42bc-b88e-eb7763760362)) (label "RESET" (at 111.76 124.46 0) (effects (font (size 1 1)) (justify left bottom)) (uuid 8fd8c6c3-3aba-447d-aabf-8b1912d9b370)) (text "C2 close to U1; disconnect battery during ISP." (at 25.4 132.08 0) (effects (font (size 1 1)) (justify left bottom)) (uuid ed8e9a3a-dbcd-4101-a798-97103be194cc)) (text "MODE BUTTON AND INDICATOR" (at 25.4 144.78 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid 776fc4e6-86d2-4e7f-982c-d4c42211629e)) (symbol (lib_id "Switch:SW_Push") (at 45.72 154.94 0) (unit 1)
+      (in_bom yes) (on_board yes) (dnp no) (uuid c8f9c97a-eef0-477c-85f0-bd16a828871e)
+      (property "Reference" "SW2" (at 45.72 150 0) (effects (font (size 1.0 1.0))))(property "Value" "MODE" (at 45.72 160 0) (effects (font (size 1.0 1.0))))
+      (instances (project "S2_Optical_Flash_Trigger" (path "/29d8daad-6243-433d-b4e5-8cb75d35bb47" (reference "SW2") (unit 1))))) (wire (pts (xy 40.64 154.94) (xy 35.56 154.94)) (stroke (width 0) (type default)) (uuid 327c0c19-242e-4df8-ae38-c29ed79a51f5)) (label "BUTTON_PB3" (at 35.56 154.94 0) (effects (font (size 1 1)) (justify right bottom)) (uuid ecaa016c-7bf0-4da3-a0aa-537c9d663f41)) (wire (pts (xy 50.8 154.94) (xy 55.88 154.94)) (stroke (width 0) (type default)) (uuid 6b9b9c9e-8464-45c6-a33e-4e21e385ce85)) (label "GND" (at 55.88 154.94 0) (effects (font (size 1 1)) (justify left bottom)) (uuid fa660335-0a45-45e9-87cb-f7e4f99db897)) (symbol (lib_id "Device:R") (at 85.09 154.94 90) (unit 1)
+      (in_bom yes) (on_board yes) (dnp no) (uuid b88214f1-d553-42a2-87f2-1963ab456ec6)
+      (property "Reference" "R7" (at 80.59 150.44 90) (effects (font (size 1.0 1.0))))(property "Value" "1k" (at 89.59 150.44 90) (effects (font (size 1.0 1.0))))
+      (instances (project "S2_Optical_Flash_Trigger" (path "/29d8daad-6243-433d-b4e5-8cb75d35bb47" (reference "R7") (unit 1))))) (wire (pts (xy 81.28 154.94) (xy 76.2 154.94)) (stroke (width 0) (type default)) (uuid 44736e02-756b-4b50-96b4-e2b9ee1660e0)) (label "LED_PB4" (at 76.2 154.94 0) (effects (font (size 1 1)) (justify right bottom)) (uuid 55d2b20d-0c27-4540-85a8-dbe48757c345)) (symbol (lib_id "Device:LED") (at 104.14 154.94 180) (unit 1)
+      (in_bom yes) (on_board yes) (dnp no) (uuid 3bd5ea1e-b899-4c9e-8e0d-d635cbce9a0e)
+      (property "Reference" "D4" (at 104.14 150.44 0) (effects (font (size 1.0 1.0))))(property "Value" "Indicator" (at 104.14 159.44 0) (effects (font (size 1.0 1.0))))
+      (instances (project "S2_Optical_Flash_Trigger" (path "/29d8daad-6243-433d-b4e5-8cb75d35bb47" (reference "D4") (unit 1))))) (wire (pts (xy 88.9 154.94) (xy 100.33 154.94)) (stroke (width 0) (type default)) (uuid 42b4cae1-b2de-4d6c-928c-782cdda134df)) (wire (pts (xy 107.95 154.94) (xy 113.03 154.94)) (stroke (width 0) (type default)) (uuid 9745e024-558e-4524-abdb-951a6592043d)) (label "GND" (at 113.03 154.94 0) (effects (font (size 1 1)) (justify left bottom)) (uuid 5d6d3a96-a190-4e83-8836-d9fef5522a82)) (text "Shield sensor from indicator LED." (at 25.4 171.45 0) (effects (font (size 1 1)) (justify left bottom)) (uuid 9bb2e04d-dfb5-467f-9d1f-fec4d3c71982)) (text "EXPERIMENTAL ISOLATED FLASH OUTPUT" (at 180.34 91.44 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid 5393b6e8-becd-493e-88a1-347466f5fe16)) (symbol (lib_id "S2Optical:AQY210EH") (at 215.9 113.03 0) (unit 1)
+      (in_bom yes) (on_board yes) (dnp no) (uuid 462c8b5d-a7ae-4d26-ab19-635d528cb7c1)
+      (property "Reference" "U2" (at 215.9 104 0) (effects (font (size 1.0 1.0))))(property "Value" "AQY210EH" (at 215.9 122 0) (effects (font (size 1.0 1.0))))
+      (instances (project "S2_Optical_Flash_Trigger" (path "/29d8daad-6243-433d-b4e5-8cb75d35bb47" (reference "U2") (unit 1))))) (symbol (lib_id "Device:R") (at 195.58 110.49 90) (unit 1)
+      (in_bom yes) (on_board yes) (dnp no) (uuid ebe415e1-f8cb-4843-b634-e7ac1ac2faef)
+      (property "Reference" "R3" (at 191.08 105.99 90) (effects (font (size 1.0 1.0))))(property "Value" "220" (at 200.08 105.99 90) (effects (font (size 1.0 1.0))))
+      (instances (project "S2_Optical_Flash_Trigger" (path "/29d8daad-6243-433d-b4e5-8cb75d35bb47" (reference "R3") (unit 1))))) (wire (pts (xy 191.77 110.49) (xy 186.69 110.49)) (stroke (width 0) (type default)) (uuid 9f78246a-b9dd-4b09-a1e5-26985350bd72)) (label "OPTO_PB2" (at 186.69 110.49 0) (effects (font (size 1 1)) (justify right bottom)) (uuid a422efd3-54d0-472b-93be-80ed526dc36d)) (wire (pts (xy 199.39 110.49) (xy 208.28 110.49)) (stroke (width 0) (type default)) (uuid 497b42f3-5e88-4f8d-bfb8-62dd09899af9)) (wire (pts (xy 208.28 115.57) (xy 199.39 115.57)) (stroke (width 0) (type default)) (uuid 9f175795-8dac-4706-b58e-599b72b87287)) (label "GND" (at 199.39 115.57 0) (effects (font (size 1 1)) (justify right bottom)) (uuid 8f4d3639-7f37-472b-b3c6-f72eafb8b2f7)) (wire (pts (xy 223.52 110.49) (xy 233.68 110.49)) (stroke (width 0) (type default)) (uuid 1f614da8-80e4-4a52-8213-4fa9ccb53a0c)) (wire (pts (xy 233.68 110.49) (xy 243.84 110.49)) (stroke (width 0) (type default)) (uuid 7b9b4f94-34b7-4576-9a56-9b909848ac3e)) (junction (at 233.68 110.49) (diameter 0) (color 0 0 0 0) (uuid 6e1b6034-3752-40c5-a2e5-3e773338bd8a)) (symbol (lib_id "Device:R") (at 247.65 110.49 90) (unit 1)
+      (in_bom yes) (on_board yes) (dnp no) (uuid a855cc7c-e865-4b1f-afd8-3c6043692bca)
+      (property "Reference" "R5" (at 243.15 105.99 90) (effects (font (size 1.0 1.0))))(property "Value" "330" (at 252.15 105.99 90) (effects (font (size 1.0 1.0))))
+      (instances (project "S2_Optical_Flash_Trigger" (path "/29d8daad-6243-433d-b4e5-8cb75d35bb47" (reference "R5") (unit 1))))) (wire (pts (xy 251.46 110.49) (xy 269.24 110.49)) (stroke (width 0) (type default)) (uuid 10a26d5b-5dca-42b0-a7c9-436dbf68b11a)) (symbol (lib_id "Connector_Generic:Conn_01x02") (at 274.32 110.49 0) (unit 1)
+      (in_bom yes) (on_board yes) (dnp no) (uuid 924c75a1-594f-4914-b83e-cdcd0543793a)
+      (property "Reference" "J2" (at 274.32 104 0) (effects (font (size 1.0 1.0))))(property "Value" "FLASH" (at 274.32 118 0) (effects (font (size 1.0 1.0))))
+      (instances (project "S2_Optical_Flash_Trigger" (path "/29d8daad-6243-433d-b4e5-8cb75d35bb47" (reference "J2") (unit 1))))) (wire (pts (xy 223.52 115.57) (xy 228.6 115.57)) (stroke (width 0) (type default)) (uuid bed0198e-ba02-4c67-a7b0-5464bb9e3c43)) (wire (pts (xy 228.6 115.57) (xy 228.6 132.08)) (stroke (width 0) (type default)) (uuid 900d3e77-c758-42c8-82f9-ef66186e7ea5)) (wire (pts (xy 228.6 132.08) (xy 233.68 132.08)) (stroke (width 0) (type default)) (uuid 0448f3f6-2b56-436d-9f5f-7170281c782c)) (wire (pts (xy 233.68 132.08) (xy 264.16 132.08)) (stroke (width 0) (type default)) (uuid c422018d-3aa6-4d55-a430-6ac5bb175fe2)) (wire (pts (xy 264.16 132.08) (xy 264.16 113.03)) (stroke (width 0) (type default)) (uuid cfc7ddc1-2a67-463b-8344-eefbfc28b272)) (wire (pts (xy 264.16 113.03) (xy 269.24 113.03)) (stroke (width 0) (type default)) (uuid 6638a8e2-4553-4364-a011-5f90a0854de2)) (junction (at 233.68 132.08) (diameter 0) (color 0 0 0 0) (uuid 4d401924-e0bc-4c6d-b151-fd3cbc2c5693)) (symbol (lib_id "Device:D_TVS") (at 233.68 123.19 90) (unit 1)
+      (in_bom yes) (on_board yes) (dnp no) (uuid ed4658dd-c4ad-44ef-b72f-9535117d2cb0)
+      (property "Reference" "D3" (at 246 121.5 90) (effects (font (size 1.0 1.0))))(property "Value" "P6KE250CA-B" (at 247 124.5 90) (effects (font (size 1.0 1.0))))
+      (instances (project "S2_Optical_Flash_Trigger" (path "/29d8daad-6243-433d-b4e5-8cb75d35bb47" (reference "D3") (unit 1))))) (wire (pts (xy 233.68 110.49) (xy 233.68 119.38)) (stroke (width 0) (type default)) (uuid f2930a9b-d9b3-4850-9704-5d88130d9c28)) (wire (pts (xy 233.68 127) (xy 233.68 132.08)) (stroke (width 0) (type default)) (uuid 2962f2d0-5ff5-4cdb-91c1-a5314d84c0aa)) (text "J2 pin 1: trigger; pin 2: return (isolated)." (at 180.34 141 0) (effects (font (size 1 1)) (justify left bottom)) (uuid be5e9370-31a6-4d9d-9ec5-2cadda9b78ce)) (text "HIGH VOLTAGE: experimental, not a validated safety design.\n200 V steady maximum is a proposed limit, not a rating.\nTVS clamp 344 V at 1.8 A; relay absolute maximum 350 V.\n220 ohm input drive is not guaranteed at low battery voltage.\nCheck flash transients, surge energy and resistor ratings.\nSee README before connecting a flash or making a PCB." (at 180.34 153 0) (effects (font (size 1.05 1.05)) (justify left bottom)) (uuid 5e8f3caf-6451-4f21-b251-568f5dd41691)) (symbol (lib_id "power:PWR_FLAG") (at 135.89 115.57 0) (unit 1)
+      (in_bom yes) (on_board yes) (dnp no) (uuid 8f4ad3a4-ae1a-48b1-ad3b-285b86180050)
+      (property "Reference" "#FLG01" (at 135.89 111 0) (effects (font (size 1.0 1.0)) (hide yes)))(property "Value" "PWR_FLAG" (at 135.89 111 0) (effects (font (size 1.0 1.0)) (hide yes)))
+      (instances (project "S2_Optical_Flash_Trigger" (path "/29d8daad-6243-433d-b4e5-8cb75d35bb47" (reference "#FLG01") (unit 1))))) (wire (pts (xy 135.89 115.57) (xy 140.97 115.57)) (stroke (width 0) (type default)) (uuid cd770528-903a-43a9-b97e-689e7d3d529b)) (label "VCC" (at 140.97 115.57 0) (effects (font (size 1 1)) (justify left bottom)) (uuid 26594f17-5e3f-42f6-9900-759a231deab7)) (symbol (lib_id "power:PWR_FLAG") (at 135.89 127 0) (unit 1)
+      (in_bom yes) (on_board yes) (dnp no) (uuid 2ec6c73d-93cf-4281-9500-035b74de1ce4)
+      (property "Reference" "#FLG02" (at 135.89 123 0) (effects (font (size 1.0 1.0)) (hide yes)))(property "Value" "PWR_FLAG" (at 135.89 123 0) (effects (font (size 1.0 1.0)) (hide yes)))
+      (instances (project "S2_Optical_Flash_Trigger" (path "/29d8daad-6243-433d-b4e5-8cb75d35bb47" (reference "#FLG02") (unit 1))))) (wire (pts (xy 135.89 127) (xy 140.97 127)) (stroke (width 0) (type default)) (uuid 786107b8-b6eb-4d63-8e22-889093b89df4)) (label "GND" (at 140.97 127 0) (effects (font (size 1 1)) (justify left bottom)) (uuid cbbfeb54-f903-4555-a886-e1b35544505b))
+  (sheet_instances (path "/" (page "1")))
+  (embedded_fonts no))

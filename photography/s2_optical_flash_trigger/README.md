@@ -15,7 +15,8 @@ The trigger starts in S2 mode whenever power is switched on. Press the button
 once to show the current mode: one LED flash means S1, two mean S2. Press it
 again within three seconds to change modes and show the new mode; subsequent
 presses within three seconds continue to toggle it. After three seconds, the
-next press only reports the mode. The indicator is otherwise off.
+next press only reports the mode. The indicator is otherwise off. Both S1 and
+S2 modes have been tested on the ATtiny85V.
 
 The firmware estimates supply voltage periodically using the chip's nominal
 1.1 V bandgap. Below approximately 2.0 V it disables both flash triggering and
@@ -118,7 +119,8 @@ The breadboard prototype uses a PT928-6C-F phototransistor. With the lens facing
 The button uses the chip's internal pull-up; leave it open when not pressed.
 Use a low-forward-voltage indicator LED and check its brightness across the
 battery range. Shield the sensor from the indicator so its flashes do not
-produce unwanted triggers. These control connections are also untested.
+produce unwanted triggers. The controls have not been verified across the
+battery range.
 
 R1 converts the phototransistor current into a positive-going voltage. C1 and R2 AC-couple that voltage, while R4 limits transient current and D1/D2 clamp excursions near the supply rails. These values are starting points; the bare-chip, two-AA circuit has not yet been verified. Measure the input waveform and optocoupler operation at the highest and lowest expected battery voltages, including negative transients and available output current.
 
@@ -149,6 +151,10 @@ flash triggers. The optocoupler output and two-AA operation remain untested.
 The following is a proposed alternative for older flashes, including Sunpak
 models. It has **not been validated as safe or compatible with any particular
 flash**; the limitations below must be resolved before connecting one.
+
+The [KiCad schematic](kicad/S2_Optical_Flash_Trigger/S2_Optical_Flash_Trigger.kicad_sch)
+shows this version, including the sensor and mode controls. The PCB has not been
+designed or validated.
 
 ```
    PB2 (DIP pin 7) ──[ 220Ω ]──> AQY210EH pin 1 (LED anode)
