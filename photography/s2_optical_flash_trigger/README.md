@@ -1,4 +1,4 @@
-# Optical flash trigger with "S2" mode
+# Optical flash trigger with S1 and S2 modes
 
 ## Concept
 
@@ -6,7 +6,28 @@ Many cameras emit a "pre-flash", before the shutter opens, then the "real" flash
 
 Many speedlights have an "S2" mode, which allows the external flash to be fired on the second pulse. This is useful for triggering a flash that is not synchronized with the camera's shutter, such as a strobe light.
 
-This project uses an ATtiny85V-10PU with a phototransistor to trigger a flash on the second pulse of the external flash.
+This project uses an ATtiny85V-10PU and a phototransistor to trigger a flash on
+either the first pulse (S1) or the second pulse (S2).
+
+## Mode selection and battery check
+
+The trigger starts in S2 mode whenever power is switched on. Press the button
+once to show the current mode: one LED flash means S1, two mean S2. Press it
+again within three seconds to change modes and show the new mode; subsequent
+presses within three seconds continue to toggle it. After three seconds, the
+next press only reports the mode. The indicator is otherwise off.
+
+The firmware estimates supply voltage periodically using the chip's nominal
+1.1 V bandgap. Below approximately 2.0 V it disables both flash triggering and
+the button/indicator; triggering resumes above approximately 2.1 V. The mode
+is retained while power remains on. These thresholds are approximate:
+bandgap and ADC tolerances, load-related voltage drops, and sampling delay can
+make the actual cutoff substantially different. This software check is not a
+precision voltage supervisor or a substitute for brown-out protection. The
+two-AA circuit and low-voltage cutoff have not been verified on hardware.
+
+The firmware keeps running while waiting for flashes; turning off the indicator
+does not put the microcontroller to sleep.
 
 ## Uploading
 
@@ -52,6 +73,16 @@ no fuses were changed during upload.
 
 For the original Trinket prototype, see [trinket5-prototype.md](trinket5-prototype.md).
 
+The firmware's host-side behavior tests can be run from the PlatformIO project
+directory with a C++ compiler:
+
+```sh
+g++ -std=c++11 -DF_CPU=4000000L -Itest/host test/host/test_firmware.cpp -o /tmp/s2-trigger-test
+/tmp/s2-trigger-test
+```
+
+These tests simulate the controls and ADC; they do not replace hardware tests.
+
 ## Wiring
 
 The phototransistor is connected to the ATtiny85V's comparator through a capacitor. A flash produces a positive-going pulse at the comparator input; the comparator interrupts when that input rises above its internal 1.1 V reference.
@@ -75,9 +106,19 @@ The phototransistor is connected to the ATtiny85V's comparator through a capacit
    From the PB1 / R2 junction:
      D1 (BAT54): cathode to junction, anode to GND
      D2 (BAT54): anode to junction, cathode to VCC
+
+   MODE CONTROL
+   PB3 (DIP pin 2) ──[ momentary normally-open button ]── GND
+   PB4 (DIP pin 3) ──[ 1kΩ ]──> indicator LED anode
+   GND ───────────────────────> indicator LED cathode
 ```
 
 The breadboard prototype uses a PT928-6C-F phototransistor. With the lens facing you and the leads pointing down, the right lead (pin 1) is the collector, and the left lead (pin 2) is the emitter.
+
+The button uses the chip's internal pull-up; leave it open when not pressed.
+Use a low-forward-voltage indicator LED and check its brightness across the
+battery range. Shield the sensor from the indicator so its flashes do not
+produce unwanted triggers. These control connections are also untested.
 
 R1 converts the phototransistor current into a positive-going voltage. C1 and R2 AC-couple that voltage, while R4 limits transient current and D1/D2 clamp excursions near the supply rails. These values are starting points; the bare-chip, two-AA circuit has not yet been verified. Measure the input waveform and optocoupler operation at the highest and lowest expected battery voltages, including negative transients and available output current.
 

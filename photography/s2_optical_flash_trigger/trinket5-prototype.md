@@ -20,9 +20,12 @@ erase delay.
 ## Firmware and wiring
 
 The two environments share `src/main.cpp` without a compile switch: PB1 is the
-comparator input and PB2 drives the optocoupler on both targets. On the Trinket
-these are pins 1 and 2, respectively. Unlike the bare chip, Trinket pin 1 also
-has an onboard LED, which loads the input.
+comparator input and PB2 drives the optocoupler on both targets. PB3 is the
+mode button input and PB4 drives the indicator LED. On the Trinket these are
+pins 1, 2, 3 and 4, respectively. Unlike the bare chip, Trinket pin 1 also
+has an onboard LED, which loads the input. The button and indicator are not
+tested on the Trinket; pins 3 and 4 also connect to USB, so disconnect the
+button and indicator while using the USB bootloader.
 
 The Trinket build retains the original 16 MHz configuration and firmware
 behavior. Adafruit notes that enabling 16 MHz may require changing the clock
