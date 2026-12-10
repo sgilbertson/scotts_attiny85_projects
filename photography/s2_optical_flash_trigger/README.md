@@ -132,12 +132,14 @@ PhotoMOS output pins, on the relay side of that resistor.
   specified test point, not a robust protection margin. Different surge
   currents, waveforms and wiring inductance can produce higher voltage. The
   TVS is not a continuous-voltage regulator, and its surge-energy rating is
-  finite. Select and validate protection for the actual flash and transients.
+  finite. A proposed 200 V maximum steady trigger voltage is below the TVS
+  standoff rating, but is not a verified circuit rating and does not guarantee
+  protection against spikes. Validate the actual flash and its transients.
 - Panasonic recommends 5–30 mA LED current. With two discharged AAs, 220 Ω
   may not provide even the relay's maximum 3 mA operate-current requirement,
-  let alone the recommended 5 mA. At 1.8 V, assuming the specified 1.5 V
+  let alone the recommended 5 mA. At 2.0 V, assuming the specified 1.5 V
   maximum LED forward voltage, the ideal resistor current is only about
-  1.4 mA, before PB2's output voltage drop. Validate the drive over the
+  2.3 mA, before PB2's output voltage drop. Validate the drive over the
   battery range or redesign it; this value does not guarantee operation.
 - The series resistor limits current but does not guarantee protection.
   Check its working-voltage, pulse-energy and power ratings and verify that
