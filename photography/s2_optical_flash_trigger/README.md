@@ -75,18 +75,80 @@ The phototransistor is connected to the ATtiny85V's comparator through a capacit
    From the PB1 / R2 junction:
      D1 (BAT54): cathode to junction, anode to GND
      D2 (BAT54): anode to junction, cathode to VCC
-
-   OPTOCOUPLER OUTPUT (4N35 / PC817)
-   PB2 (DIP pin 7) ──[ R3: 330Ω ]──> Opto Pin 1 (Anode)
-   GND ────────────────────────────> Opto Pin 2 (Cathode)
-
-   Cactus V5 Center Pin / Tip ────> Opto Pin 5 (4N35) / Pin 4 (PC817) [Collector]
-   Cactus V5 Ground / Sleeve  ────> Opto Pin 4 (4N35) / Pin 3 (PC817) [Emitter]
 ```
 
 The breadboard prototype uses a PT928-6C-F phototransistor. With the lens facing you and the leads pointing down, the right lead (pin 1) is the collector, and the left lead (pin 2) is the emitter.
 
 R1 converts the phototransistor current into a positive-going voltage. C1 and R2 AC-couple that voltage, while R4 limits transient current and D1/D2 clamp excursions near the supply rails. These values are starting points; the bare-chip, two-AA circuit has not yet been verified. Measure the input waveform and optocoupler operation at the highest and lowest expected battery voltages, including negative transients and available output current.
+
+## Output circuits
+
+Choose one output circuit. Both use PB2 (DIP pin 7), which goes high for the
+trigger pulse. Keep the flash-side circuit isolated from the battery and
+microcontroller grounds.
+
+### Low-voltage output: 4N35 or PC817
+
+```
+   PB2 (DIP pin 7) ──[ R3: 330Ω ]──> Opto pin 1 (anode)
+   GND ────────────────────────────> Opto pin 2 (cathode)
+
+   Cactus V5 center pin / tip ─────> Opto pin 5 (4N35) / pin 4 (PC817), collector
+   Cactus V5 ground / sleeve ──────> Opto pin 4 (4N35) / pin 3 (PC817), emitter
+```
+
+The flash-side connection is polarized: the collector must be positive
+relative to the emitter. The 4N35's collector-emitter absolute maximum is
+30 V; allow margin for transients, and check the actual optocoupler's datasheet
+and trigger current. This circuit is not suitable for high-voltage vintage
+flash triggers. The optocoupler output and two-AA operation remain untested.
+
+### Experimental high-voltage output: AQY210EH PhotoMOS
+
+The following is a proposed alternative for older flashes, including Sunpak
+models. It has **not been validated as safe or compatible with any particular
+flash**; the limitations below must be resolved before connecting one.
+
+```
+   PB2 (DIP pin 7) ──[ 220Ω ]──> AQY210EH pin 1 (LED anode)
+   GND ────────────────────────> AQY210EH pin 2 (LED cathode)
+
+   Flash trigger ──[ 330Ω ]──┬── AQY210EH pin 4
+                             │
+                       [ P6KE250CA-B ]
+                             │
+   Flash return ─────────────┴── AQY210EH pin 3
+```
+
+The PhotoMOS output and the bidirectional TVS are nonpolarized. The 330 Ω
+resistor is in series with the flash trigger; the TVS is directly across the
+PhotoMOS output pins, on the relay side of that resistor.
+
+- Panasonic rates the [AQY210EH](https://industry.panasonic.com/ap/en/products/control/relay/photomos/number/aqy210eh)
+  for 350 V absolute maximum, but recommends no more than 280 V load voltage.
+  The [P6KE250CA](https://www.littelfuse.com/products/overvoltage-protection/tvs-diodes/leaded/p6ke/p6ke250ca)
+  has 214 V standoff and a maximum clamp of 344 V at 1.8 A for a 10/1000 µs
+  pulse. That leaves only 6 V below the relay's absolute maximum at that
+  specified test point, not a robust protection margin. Different surge
+  currents, waveforms and wiring inductance can produce higher voltage. The
+  TVS is not a continuous-voltage regulator, and its surge-energy rating is
+  finite. Select and validate protection for the actual flash and transients.
+- Panasonic recommends 5–30 mA LED current. With two discharged AAs, 220 Ω
+  may not provide even the relay's maximum 3 mA operate-current requirement,
+  let alone the recommended 5 mA. At 1.8 V, assuming the specified 1.5 V
+  maximum LED forward voltage, the ideal resistor current is only about
+  1.4 mA, before PB2's output voltage drop. Validate the drive over the
+  battery range or redesign it; this value does not guarantee operation.
+- The series resistor limits current but does not guarantee protection.
+  Check its working-voltage, pulse-energy and power ratings and verify that
+  the flash still triggers with 330 Ω plus the relay's on-resistance. Check
+  the relay's load-current and pulse ratings against the actual trigger.
+- Vintage flashes can expose hazardous voltages and store charge even after
+  power is removed. Do not connect this experimental circuit until the
+  trigger voltage, current, polarity and transients are characterized with
+  appropriately rated equipment and the whole design has been validated.
+  Use suitable insulation, enclosure and spacing; do not touch exposed
+  flash-side wiring or connect it to grounded measurement equipment.
 
 ## Signals and waveforms
 
